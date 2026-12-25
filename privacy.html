@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy - Invoice &amp; Receipt Organizer for Downloads</title>
+  <style>
+    body { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; font: 16px/1.6 system-ui, sans-serif; color: #1c2430; }
+    h1 { font-size: 26px; } h2 { font-size: 19px; margin-top: 32px; }
+    code { background: #f1f3f6; border-radius: 4px; padding: 0 5px; }
+    .updated { color: #5b6676; font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #15181d; color: #e6e9ee; }
+      code { background: #262b33; }
+      .updated { color: #9aa4b2; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Invoice &amp; Receipt Organizer for Downloads, Chrome extension. Last updated: December 25, 2026 (set the real publish date).</p>
+
+  <h2>Summary</h2>
+  <p><strong>Your data stays on your device.</strong> The extension keeps its entire ledger (vendors, filenames, dates, categories, notes) in Chrome's local extension storage on your computer. There is no account, no analytics, no tracking, and no server of ours that ever receives your data.</p>
+
+  <h2>What the extension processes locally</h2>
+  <ul>
+    <li><strong>Download metadata</strong> (filename, source URL, file type, size) for each download, used only to decide whether it looks like an invoice or receipt and to suggest an organized filename. This processing happens entirely inside your browser.</li>
+    <li><strong>Your ledger</strong>: entries you keep, with vendor, date, category, and notes you add. Stored in <code>chrome.storage.local</code> only.</li>
+    <li><strong>Your settings</strong>: rename template, custom domains, vendor name corrections, category list. Stored locally only.</li>
+  </ul>
+  <p>The extension cannot read the contents of downloaded files. It never opens, uploads, or parses your documents.</p>
+
+  <h2>The one network request: license verification</h2>
+  <p>If you buy a Pro license, the extension sends <strong>only your license key</strong> to Gumroad's license verification API (<code>https://api.gumroad.com/v2/licenses/verify</code>) to confirm the purchase, and periodically re-checks it (about every 7 days). No ledger data, no download history, no personal information is included in that request. If you never enter a license key, the extension makes no network requests at all.</p>
+  <p>Gumroad's handling of the purchase itself is governed by <a href="https://gumroad.com/privacy" rel="noopener">Gumroad's privacy policy</a>.</p>
+
+  <h2>What we do NOT do</h2>
+  <ul>
+    <li>No collection, transmission, or sale of personal data.</li>
+    <li>No analytics, telemetry, error reporting, or tracking of any kind.</li>
+    <li>No remote code: all code ships inside the extension package.</li>
+    <li>No reading of page content, browsing history, or file contents.</li>
+  </ul>
+
+  <h2>Data retention and deletion</h2>
+  <p>All data lives in your browser's local extension storage. You can erase everything at any time from the extension's settings page ("Erase all extension data"), or by removing the extension. We cannot access or recover it; we never had it.</p>
+
+  <h2>Permissions, explained</h2>
+  <ul>
+    <li><code>downloads</code>: to see new downloads, suggest organized filenames, and show files in their folder.</li>
+    <li><code>storage</code>: to keep your ledger and settings on your device.</li>
+    <li><code>notifications</code> (optional, off by default): to tell you when a download was captured for review, only if you turn it on.</li>
+    <li>Host access to <code>api.gumroad.com</code>: license verification only, as described above.</li>
+  </ul>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the updated version will be published at this address with a new date. Questions: contact the developer through the Chrome Web Store listing's support link.</p>
+</body>
+</html>

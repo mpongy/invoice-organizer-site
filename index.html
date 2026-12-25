@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Invoice &amp; Receipt Organizer for Downloads - invoice downloads, filed automatically</title>
+  <meta name="description" content="A Chrome extension that detects invoice and receipt downloads, files them into tidy monthly folders, keeps a searchable ledger, and exports accountant-ready CSVs. All data stays on your device." />
+  <style>
+    :root {
+      --bg: #ffffff; --text: #1c2430; --dim: #5b6676; --accent: #2563eb;
+      --card: #f6f7f9; --border: #e2e5ea; --good: #15803d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #101317; --text: #e6e9ee; --dim: #9aa4b2; --accent: #5b8def; --card: #1d2127; --border: #2e343d; --good: #4ade80; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 20px 80px; }
+    .hero { text-align: center; padding-bottom: 28px; }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; }
+    h1 { font-size: 34px; margin: 18px 0 10px; }
+    .tagline { font-size: 19px; color: var(--dim); max-width: 580px; margin: 0 auto 26px; }
+    .beforeafter { font: 14px/1.5 ui-monospace, monospace; color: var(--dim); margin: 0 0 26px; }
+    .beforeafter b { color: var(--good); font-weight: 600; }
+    .cta {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      font-weight: 650; padding: 13px 26px; border-radius: 10px; font-size: 17px;
+    }
+    .cta.secondary { background: transparent; color: var(--accent); border: 1px solid var(--border); margin-left: 8px; }
+    .shots { display: flex; gap: 14px; margin: 40px 0; flex-wrap: wrap; justify-content: center; }
+    .shots img { width: 100%; max-width: 410px; border-radius: 10px; border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 36px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--dim); font-size: 15px; }
+    .privacy { text-align: center; color: var(--good); font-weight: 600; margin: 8px 0 40px; }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .tier { border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .tier.pro { border-color: var(--accent); }
+    .tier h3 { margin-top: 0; }
+    .tier .price { font-size: 26px; font-weight: 700; margin: 2px 0 2px; }
+    .tier .launch { color: var(--good); font-size: 14px; margin: 0 0 10px; }
+    .tier ul { padding-left: 20px; color: var(--dim); font-size: 15px; }
+    .refund { text-align: center; color: var(--dim); font-size: 14px; margin-top: 10px; }
+    .faq { margin-top: 48px; }
+    .faq h3 { font-size: 16px; margin: 22px 0 4px; }
+    .faq p { margin: 0; color: var(--dim); font-size: 15px; }
+    footer { text-align: center; color: var(--dim); font-size: 14px; margin-top: 56px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img src="icon128.png" alt="Invoice &amp; Receipt Organizer for Downloads icon" />
+      <h1>Invoice downloads, filed automatically.</h1>
+      <p class="tagline">Invoice &amp; Receipt Organizer for Downloads is a Chrome extension that spots invoice and receipt downloads, renames them consistently, files them into monthly folders, and keeps a searchable ledger. All on your machine. No account, no subscription.</p>
+      <p class="beforeafter">invoice(3).pdf &rarr; <b>Invoices/2026/2026-12/Stripe_2026-12-24_invoice.pdf</b></p>
+      <!-- #cws-link-after-approval: replace with the Chrome Web Store listing URL once published -->
+      <a class="cta" href="#cws-link-after-approval">Add to Chrome - free</a>
+      <a class="cta secondary" href="#pricing">See Pro pricing</a>
+      <p class="privacy">All data stays on your device. No account. No tracking.</p>
+    </div>
+
+    <div class="shots">
+      <img src="screenshots/01-popup-light.png" alt="Popup with the monthly ledger" />
+      <img src="screenshots/03-options-light.png" alt="Settings page" />
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>Month end in minutes</h3><p>Every receipt you downloaded is already renamed, dated, and sitting in the right monthly folder, with a ledger you can search by vendor.</p></div>
+      <div class="card"><h3>Accountant-ready CSV</h3><p>Export your ledger as a generic CSV for free, or QuickBooks-friendly and Xero-friendly formats with Pro. Columns your accountant can import, not screenshots.</p></div>
+      <div class="card"><h3>Private by design</h3><p>No signup, no cloud, no analytics. Your files and ledger stay in your browser on your computer. The only network request the extension can make is a license check to Gumroad.</p></div>
+      <div class="card"><h3>Detects invoices automatically</h3><p>Recognizes invoice and receipt downloads by filename (detection terms in English, German, French, Spanish, and Italian) and by the billing portal they come from: Stripe, PayPal, Amazon, GitHub, Google and more. Pro adds your own site rules.</p></div>
+      <div class="card"><h3>Careful by design</h3><p>Low-confidence matches wait for your review instead of being renamed. Bank statements, templates and ebooks are left alone.</p></div>
+      <div class="card"><h3>Keeps a searchable ledger</h3><p>Vendor, date, category and notes for every document, searchable by month, with one-click "show in folder".</p></div>
+    </div>
+
+    <h2 style="text-align:center">How it works</h2>
+    <ol style="color:var(--dim); max-width:640px; margin:0 auto 36px;">
+      <li>Install the extension and keep downloading invoices the way you already do - from Stripe, PayPal, Amazon, GitHub, Adobe, your registrar, anywhere.</li>
+      <li>The extension classifies each download by filename, source site, and file type. In ask mode it checks with you; in auto mode confident matches are filed silently.</li>
+      <li>Files land in Downloads/Invoices/YYYY/YYYY-MM with consistent vendor_date names, and each one is added to your local ledger.</li>
+      <li>At month end, open the popup, review the month, export the CSV.</li>
+    </ol>
+
+    <h2 id="pricing" style="text-align:center">Pricing</h2>
+    <div class="pricing">
+      <div class="tier">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <p class="launch">Free forever, not a trial</p>
+        <ul>
+          <li>Automatic detection and filing</li>
+          <li>Ledger for up to 15 new documents a month</li>
+          <li>Searchable ledger</li>
+          <li>Generic CSV export (current month)</li>
+        </ul>
+      </div>
+      <div class="tier pro">
+        <h3>Pro - one-time</h3>
+        <p class="price">$29</p>
+        <!-- December 25, 2026: set the real launch-price end date and keep it in sync with Gumroad -->
+        <p class="launch">Launch price $19 until December 25, 2026</p>
+        <ul>
+          <li>Unlimited documents</li>
+          <li>QuickBooks and Xero CSV formats</li>
+          <li>Custom rename templates</li>
+          <li>Custom site rules</li>
+          <li>Multi-month export</li>
+          <li>One license, up to 3 of your own machines</li>
+        </ul>
+        <!-- https://howdy173.gumroad.com/l/invoice-receipt-organizer-pro: replace with the Gumroad Pro product URL -->
+        <a class="cta" href="https://howdy173.gumroad.com/l/invoice-receipt-organizer-pro">Get Pro on Gumroad</a>
+      </div>
+      <div class="tier">
+        <h3>Bookkeeper &amp; Team - one-time</h3>
+        <p class="price">$79</p>
+        <!-- December 25, 2026: same end date as the Pro launch price -->
+        <p class="launch">Launch price $49 until December 25, 2026</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Licensed for one firm, up to 10 machines or profiles</li>
+          <li>Use across client books</li>
+          <li>Priority email support</li>
+        </ul>
+        <!-- https://howdy173.gumroad.com/l/invoice-receipt-organizer-pro: replace with the Gumroad Bookkeeper & Team product URL -->
+        <a class="cta" href="https://howdy173.gumroad.com/l/invoice-receipt-organizer-pro">Get the Team license</a>
+      </div>
+    </div>
+    <p class="refund">30-day refund, no questions asked. No subscription, ever.</p>
+
+    <div class="faq">
+      <h2 style="text-align:center">FAQ</h2>
+      <h3>Does my data leave my machine?</h3>
+      <p>No. The ledger and all settings live in your browser's local storage. The extension has no server. If you buy Pro, the extension sends only your license key to Gumroad to verify the purchase; that is the only network request it can make. See the <a href="privacy-policy.html">privacy policy</a>.</p>
+      <h3>Can it organize invoices I downloaded last year?</h3>
+      <p>No, and we would rather tell you now: Chrome extensions cannot move or read files already on disk. Organizing happens at download time, from now on.</p>
+      <h3>Does it read my PDFs?</h3>
+      <p>No. It cannot. Detection uses the filename, the source website, and the file type only.</p>
+      <h3>What happens if I hit the free limit?</h3>
+      <p>New captures beyond 15 in a month are not filed, but nothing you already captured is ever locked or hidden. Viewing, editing, and current-month export keep working.</p>
+      <h3>What exactly do I get when I buy Pro?</h3>
+      <p>A license key, delivered by Gumroad immediately on the receipt page and by email. Paste it into the extension's Options page and Pro features switch on. Purchases are handled by Gumroad as merchant of record.</p>
+      <h3>Refunds?</h3>
+      <p>30 days, no questions asked, via Gumroad. If you refund, the extension drops back to Free and all your data stays intact and exportable.</p>
+      <h3>Does it work in Edge/Brave/other Chromium browsers?</h3>
+      <p>It is built and tested for Chrome. Chromium-based browsers that support Manifest V3 extensions generally work, but we only promise Chrome for now.</p>
+    </div>
+
+    <footer>
+      <!-- #cws-link-after-approval: replace with the Chrome Web Store listing URL once published -->
+      <p><a href="#cws-link-after-approval">Chrome Web Store listing</a> &middot; <a href="privacy-policy.html">Privacy policy</a></p>
+      <!-- the support tab on our Gumroad page: replace with the real support address -->
+      <p>Support / contact: the support tab on our Gumroad page</p>
+      <!-- Invoice & Receipt Organizer: replace with the owner/brand name -->
+      <p>Made by Invoice & Receipt Organizer. No analytics on this page either.</p>
+    </footer>
+  </div>
+</body>
+</html>
